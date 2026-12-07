@@ -1,0 +1,43 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.35, ranksep=0.32, fontname="Helvetica", pad=0.3];
+  node  [fontname="Helvetica", fontsize=12, style="filled", fillcolor="#F1F5FA", color="#1F3864", penwidth=1.3, shape=box];
+  edge  [fontname="Helvetica", fontsize=10, color="#1F3864", arrowsize=0.7];
+
+  start  [label="START", shape=oval, fillcolor="#DCE9F7"];
+  load   [label="Load grid cells and features\n(slope, relief, elevation, aspect, NDVI, land cover)"];
+  susc   [label="Susceptibility s = RandomForest.probability(features)"];
+  wx     [label="Read 7-day rainfall and soil moisture", shape=parallelogram];
+  trig   [label="trigger = 0.6 × min(rain/150, 1)\n+ 0.4 × clamp((soil − 0.30)/0.15, 0, 1)"];
+  risk   [label="risk = s × trigger"];
+  d1     [label="risk ≥ 0.20 ?\n(HIGH or SEVERE)", shape=diamond, fillcolor="#FFF7E6", color="#B54E0E"];
+  mon    [label="Show on map\n(LOW / MODERATE)"];
+  alert  [label="Create alert\nstatus = PENDING, expires in 90 min"];
+  off    [label="Officer clicks AUTHORISE", shape=parallelogram];
+  d2     [label="Valid officer ID\nand not expired?", shape=diamond, fillcolor="#FFF7E6", color="#B54E0E"];
+  ref    [label="Refuse and log reason", fillcolor="#FDECEC", color="#9E1F14"];
+  d3     [label="SEVERE and only\none approval?", shape=diamond, fillcolor="#FFF7E6", color="#B54E0E"];
+  wait   [label="Wait for a second,\ndifferent officer"];
+  auth   [label="AUTHORISED\nBuild CAP 1.2 message · write audit log", fillcolor="#E6F4EA", color="#1E6F50"];
+  bc     [label="Broadcast to citizen app\n(cell broadcast, simulated)", shape=parallelogram];
+  sos    [label="Citizen holds SOS 2 s", shape=parallelogram];
+  d4     [label="Online?", shape=diamond, fillcolor="#FFF7E6", color="#B54E0E"];
+  q      [label="Queue in outbox;\nsend when signal returns"];
+  ctrl   [label="Control room verifies SOS,\nassigns responder"];
+  stop   [label="END", shape=oval, fillcolor="#DCE9F7"];
+
+  start -> load -> susc -> wx -> trig -> risk -> d1;
+  d1 -> mon   [label=" No"];
+  d1 -> alert [label=" Yes"];
+  mon -> stop;
+  alert -> off -> d2;
+  d2 -> ref [label=" No"];
+  d2 -> d3  [label=" Yes"];
+  d3 -> wait [label=" Yes"];
+  wait -> off;
+  d3 -> auth [label=" No"];
+  auth -> bc -> sos -> d4;
+  d4 -> ctrl [label=" Yes"];
+  d4 -> q    [label=" No"];
+  q -> ctrl;
+  ctrl -> stop;
+}

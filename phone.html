@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landslide Alert — Citizen App</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="phone-page">
+  <div class="phone">
+    <div class="broadcast" id="broadcast">
+      <div class="hdr">EMERGENCY ALERT · CELL BROADCAST <span class="sim">SIMULATED</span></div>
+      <p id="bcText"></p>
+      <button id="bcClose" style="margin-top:8px">Dismiss</button>
+    </div>
+
+    <div class="ph-top">
+      <span class="chip on" id="net">ONLINE</span>
+      <span class="lang"><button>EN</button> <button>অসমীয়া</button></span>
+    </div>
+
+    <div class="riskbox">
+      <div class="meta">Your area · DEMO LOCATION near Haflong</div>
+      <b id="myLevel">—</b>
+      <div class="meta" id="myCell"></div>
+    </div>
+
+    <div class="sos-area">
+      <button class="sos" id="sos" aria-label="Press and hold for 2 seconds to send SOS">
+        SOS
+        <svg viewBox="0 0 166 166"><circle id="ring" cx="83" cy="83" r="78" fill="none" stroke="#141A24" stroke-width="5" stroke-dasharray="490" stroke-dashoffset="490"/></svg>
+      </button>
+      <div class="meta">Press and hold for 2 seconds</div>
+      <div class="queued" id="queued" hidden></div>
+    </div>
+
+    <div class="statuscard" id="sosStatus" hidden></div>
+
+    <div class="ph-foot">
+      <span>Profile: Rupam Das · 34 · B+</span>
+      <label><input type="checkbox" id="offline"> Simulate offline</label>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/phone.js"></script>
+</body>
+</html>

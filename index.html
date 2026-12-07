@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landslide Early Warning — Operations Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1>Landslide Early Warning · Dima Hasao</h1>
+    <span class="grow"></span>
+    <span class="meta num" id="clock"></span>
+    <a href="phone.html" target="_blank" class="meta">Open citizen app ↗</a>
+    <span class="live">● LIVE</span>
+  </header>
+
+  <div class="main">
+    <section class="mapwrap">
+      <svg id="map" role="img" aria-label="Risk map of 1 km grid cells"></svg>
+      <div class="scenario">SCRIPTED STORM · SAMPLE DATA — not observed weather</div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="inspector">
+        <h2>Cell inspector</h2>
+        <p class="meta">Click a cell on the map.</p>
+      </div>
+      <div class="panel">
+        <h2>Alert queue — pending authorisation</h2>
+        <div id="alerts"></div>
+      </div>
+      <div class="panel">
+        <h2>Activity</h2>
+        <div class="feed" id="feed"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="kpis" id="kpis"></footer>
+  <div class="status">
+    <span>Model: Random Forest · 300 trees · v1 held-out AUC 0.867 (model being rebuilt)</span>
+    <span>Formula: risk = susceptibility × trigger</span>
+    <span class="grow"></span>
+    <span>Dissemination: <span class="sim">SIMULATED</span></span>
+    <span class="ok" id="audit">AUDIT CHAIN ✓</span>
+  </div>
+</div>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
