@@ -1,8 +1,8 @@
 # AI-Based Landslide Early Warning and Risk Monitoring System — Dima Hasao, Assam
 
 Team **HEX CODERS** · 26CS101 Software Development Practices · I Year AI & DS, Section E
-Sivabalan P. (26AD389) · Rohith M. (26AD330) · Samuel S. (26AD350) · Sridhar (26AD396)
 
+Sivabalan P. · Rohith M. · Samuel S. · Sridhar
 An operations dashboard for district officers and an offline-capable citizen app. Each
 1 km² cell gets a risk score that combines how weak the ground is (susceptibility) with
 how close recent rain and soil moisture have pushed it to failing (trigger).
