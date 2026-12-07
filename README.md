@@ -3,6 +3,7 @@
 Team **HEX CODERS** · 26CS101 Software Development Practices · I Year AI & DS, Section E
 
 Sivabalan P. · Rohith M. · Samuel S. · Sridhar
+
 An operations dashboard for district officers and an offline-capable citizen app. Each
 1 km² cell gets a risk score that combines how weak the ground is (susceptibility) with
 how close recent rain and soil moisture have pushed it to failing (trigger).
